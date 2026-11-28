@@ -1,0 +1,1567 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Note Core | Librería Creativa</title>
+
+<style>
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --azul: #5369D9;
+    --azul-oscuro: #394EB5;
+    --lila: #EAE5FF;
+    --rosa: #F5A9C5;
+    --amarillo: #FFD96A;
+    --oscuro: #30334A;
+    --fondo: #FFFDF8;
+    --gris: #777;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--oscuro);
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================
+   NAVEGACIÓN
+========================= */
+
+header {
+    background: white;
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px #0000000c;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--azul);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--oscuro);
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--azul);
+}
+
+.cart-button {
+    background: var(--azul);
+    color: white;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.btn {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--azul-oscuro);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #EAE5FF;
+    color: var(--azul);
+}
+
+.btn-secondary:hover {
+    background: #DAD2FF;
+    color: var(--azul);
+}
+
+/* =========================
+   PORTADA
+========================= */
+
+.hero {
+    padding: 90px 8%;
+    background: linear-gradient(120deg, #EAE5FF, #FFF0D0);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--azul);
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 43%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #00000015;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--gris);
+}
+
+/* =========================
+   BUSCADOR
+========================= */
+
+.search-box {
+    max-width: 500px;
+    margin: 0 auto 25px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--azul);
+}
+
+/* =========================
+   FILTROS
+========================= */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filters button {
+    padding: 11px 19px;
+    border: none;
+    border-radius: 25px;
+    background: var(--lila);
+    color: var(--oscuro);
+    font-weight: bold;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: var(--azul);
+    color: white;
+}
+
+/* =========================
+   CATÁLOGO
+========================= */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    padding: 13px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0000000c;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #00000015;
+}
+
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 13px;
+    cursor: pointer;
+    background: var(--lila);
+}
+
+.category {
+    display: inline-block;
+    background: #FCE7EF;
+    color: #A3456A;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.product h3 {
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+.product .price {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--azul);
+    margin: 12px 0;
+}
+
+.product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.product-actions button {
+    width: 100%;
+}
+
+.details-btn {
+    background: #F0EDFF;
+    color: var(--azul);
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* =========================
+   VENTANA DE PRODUCTO
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00000080;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    padding: 25px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 28px;
+    border: none;
+    background: none;
+    color: var(--oscuro);
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.detail-layout img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.detail-layout h2 {
+    margin: 15px 0;
+}
+
+.detail-price {
+    color: var(--azul);
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* =========================
+   PERSONALIZADOS
+========================= */
+
+.custom {
+    background: var(--lila);
+    border-radius: 25px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.custom h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.custom p {
+    max-width: 650px;
+    margin: 0 auto 22px;
+    line-height: 1.7;
+}
+
+.custom form {
+    max-width: 550px;
+    margin: auto;
+}
+
+.custom input,
+.custom textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 11px;
+    background: white;
+    outline: none;
+}
+
+.custom textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.custom input:focus,
+.custom textarea:focus {
+    border-color: var(--azul);
+}
+
+.image-preview {
+    width: 100%;
+    max-width: 300px;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 10px auto;
+    display: none;
+}
+
+/* =========================
+   CARRITO
+========================= */
+
+.cart {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #00000010;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: var(--gris);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #eee;
+    padding: 17px 0;
+}
+
+.cart-item h3 {
+    font-size: 16px;
+}
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-controls button {
+    border: none;
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: var(--lila);
+    color: var(--azul);
+    font-weight: bold;
+}
+
+.cart-controls .remove {
+    background: #FCE7EF;
+    color: #A3456A;
+}
+
+.total {
+    text-align: right;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 25px 0;
+    color: var(--azul);
+}
+
+/* =========================
+   NOSOTROS Y CONTACTO
+========================= */
+
+.about {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.9;
+    color: #666;
+}
+
+.contact {
+    background: #FFF0D0;
+    text-align: center;
+}
+
+.contact p {
+    margin: 15px 0 25px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--oscuro);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer p {
+    color: #ddd;
+    margin-top: 10px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 1000px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero img {
+        width: 100%;
+        height: 250px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .product {
+        padding: 9px;
+    }
+
+    .product img {
+        height: 140px;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-layout img {
+        height: 220px;
+    }
+
+    .cart {
+        padding: 15px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width: 380px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     MENÚ PRINCIPAL
+========================= -->
+
+<header>
+
+    <a href="#inicio" class="logo">✦ NOTE CORE</a>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Catálogo</a>
+        <a href="#personalizados">Personalizados</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+
+        <button class="cart-button" onclick="irCarrito()">
+            🛒 Carrito (<span id="contador">0</span>)
+        </button>
+    </nav>
+
+</header>
+
+<!-- =========================
+     PORTADA
+========================= -->
+
+<div class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <h1>
+            Todo lo que imaginas,
+            <span>lo hacemos realidad.</span>
+        </h1>
+
+        <p>
+            Bienvenido a Note Core, tu librería creativa.
+            Encuentra útiles escolares, artículos de papelería
+            y productos personalizados hechos especialmente para ti.
+        </p>
+
+        <a href="#productos" class="btn">
+            Explorar productos
+        </a>
+
+    </div>
+
+    <img src="imagenes/portada.jpg"
+         alt="Librería Note Core">
+
+</div>
+
+<!-- =========================
+     CATÁLOGO
+========================= -->
+
+<section id="productos">
+
+    <div class="section-title">
+        <h2>Explora nuestros productos ✨</h2>
+        <p>Encuentra todo lo que necesitas para crear y organizarte.</p>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="buscador"
+            placeholder="🔍 Buscar productos..."
+            oninput="buscarProductos()">
+    </div>
+
+    <div class="filters">
+
+        <button class="active" onclick="filtrar('todos',this)">
+            Todos
+        </button>
+
+        <button onclick="filtrar('cuadernos',this)">
+            Cuadernos
+        </button>
+
+        <button onclick="filtrar('escolares',this)">
+            Escolares
+        </button>
+
+        <button onclick="filtrar('papeleria',this)">
+            Papelería
+        </button>
+
+        <button onclick="filtrar('personalizados',this)">
+            Personalizados
+        </button>
+
+    </div>
+
+    <div class="products" id="catalogo"></div>
+
+</section>
+
+<!-- =========================
+     PERSONALIZADOS
+========================= -->
+
+<section id="personalizados">
+
+    <div class="custom">
+
+        <h2>🎨 Crea algo único con nosotros</h2>
+
+        <p>
+            ¿Tienes una idea especial?
+            En Note Core realizamos encargos personalizados.
+            Cuéntanos qué necesitas y adjunta una imagen de referencia.
+        </p>
+
+        <form id="formPersonalizado">
+
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Tu nombre"
+                required>
+
+            <input
+                type="text"
+                id="productoPersonalizado"
+                placeholder="¿Qué producto deseas?"
+                required>
+
+            <textarea
+                id="detalle"
+                placeholder="Describe cómo quieres tu producto..."
+                required></textarea>
+
+            <label for="imagenReferencia">
+                📷 Selecciona una imagen de referencia
+            </label>
+
+            <input
+                type="file"
+                id="imagenReferencia"
+                accept="image/*">
+
+            <img id="preview"
+                 class="image-preview"
+                 alt="Vista previa de la imagen">
+
+            <button class="btn" type="submit">
+                Solicitar encargo por WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     CARRITO
+========================= -->
+
+<section id="carrito">
+
+    <div class="section-title">
+        <h2>🛒 Tu carrito de compras</h2>
+        <p>Revisa tus productos antes de realizar tu pedido.</p>
+    </div>
+
+    <div class="cart">
+
+        <div id="listaCarrito"></div>
+
+        <div class="total">
+            Total: S/ <span id="total">0.00</span>
+        </div>
+
+        <button class="btn"
+                style="width:100%"
+                onclick="comprar()">
+            Realizar pedido por WhatsApp
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     NOSOTROS
+========================= -->
+
+<section id="nosotros">
+
+    <div class="section-title">
+        <h2>¿Quiénes somos? 💜</h2>
+    </div>
+
+    <div class="about">
+
+        <p>
+            Somos Note Core, una librería dedicada a ofrecer
+            productos de calidad para estudiantes, trabajadores
+            y amantes de la creatividad.
+
+            Nos diferenciamos por nuestros encargos personalizados,
+            brindando atención cercana y buscando satisfacer
+            las necesidades de cada cliente.
+
+            Queremos que cada persona encuentre aquí
+            los materiales e ideas que necesita.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     CONTACTO
+========================= -->
+
+<section class="contact" id="contacto">
+
+    <div class="section-title">
+        <h2>¡Estamos para ayudarte! 💬</h2>
+
+        <p>
+            ¿Tienes alguna consulta o necesitas información?
+            Escríbenos directamente.
+        </p>
+    </div>
+
+    <a href="#" id="contactoWhatsApp"
+       class="btn" target="_blank">
+        Contactar por WhatsApp
+    </a>
+
+</section>
+
+<!-- =========================
+     VENTANA DE DETALLES
+========================= -->
+
+<div class="modal" id="modalProducto"
+     onclick="cerrarModalFondo(event)">
+
+    <div class="modal-content">
+
+        <button class="close"
+                onclick="cerrarModal()">
+            ×
+        </button>
+
+        <div id="detalleProducto"></div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     PIE DE PÁGINA
+========================= -->
+
+<footer>
+
+    <h2>✦ NOTE CORE</h2>
+
+    <p>Todo lo que imaginas, lo hacemos realidad.</p>
+
+    <p>© 2026 Note Core. Todos los derechos reservados.</p>
+
+</footer>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =================================
+   CONFIGURACIÓN DEL NEGOCIO
+================================= */
+
+// Reemplaza por el WhatsApp real del negocio.
+const WHATSAPP = "+51952738449";
+
+
+/* =================================
+   LISTA DE PRODUCTOS
+================================= */
+
+// Puedes modificar nombres, precios y fotografías.
+
+const productos = [
+
+    {
+        nombre: "Cuaderno creativo",
+        precio: 15,
+        categoria: "cuadernos",
+        imagen: "imagenes/cuaderno.jpg",
+        descripcion: "Cuaderno ideal para apuntes, tareas y organizar tus ideas."
+    },
+
+    {
+        nombre: "Agenda personal",
+        precio: 30,
+        categoria: "cuadernos",
+        imagen: "imagenes/agenda.jpg",
+        descripcion: "Organiza tus actividades y pendientes de cada día."
+    },
+
+    {
+        nombre: "Libreta de notas",
+        precio: 12,
+        categoria: "cuadernos",
+        imagen: "imagenes/libreta.jpg",
+        descripcion: "Una libreta práctica para escribir tus ideas."
+    },
+
+    {
+        nombre: "Kit de lapiceros",
+        precio: 12,
+        categoria: "escolares",
+        imagen: "imagenes/lapiceros.jpg",
+        descripcion: "Lapiceros de diferentes colores para tus actividades."
+    },
+
+    {
+        nombre: "Colores escolares",
+        precio: 18,
+        categoria: "escolares",
+        imagen: "imagenes/colores.jpg",
+        descripcion: "Materiales para dibujar y colorear."
+    },
+
+    {
+        nombre: "Marcadores",
+        precio: 20,
+        categoria: "escolares",
+        imagen: "imagenes/marcadores.jpg",
+        descripcion: "Marcadores para trabajos y proyectos creativos."
+    },
+
+    {
+        nombre: "Stickers decorativos",
+        precio: 8,
+        categoria: "papeleria",
+        imagen: "imagenes/stickers.jpg",
+        descripcion: "Stickers para decorar agendas, libretas y cuadernos."
+    },
+
+    {
+        nombre: "Notas adhesivas",
+        precio: 10,
+        categoria: "papeleria",
+        imagen: "imagenes/notas.jpg",
+        descripcion: "Notas para recordar tareas y organizar tus actividades."
+    },
+
+    {
+        nombre: "Kit personalizado",
+        precio: 35,
+        categoria: "personalizados",
+        imagen: "imagenes/kit.jpg",
+        descripcion: "Kit preparado según tus preferencias y diseños."
+    },
+
+    {
+        nombre: "Libreta personalizada",
+        precio: 25,
+        categoria: "personalizados",
+        imagen: "imagenes/personalizada.jpg",
+        descripcion: "Libreta con diseño personalizado a tu gusto."
+    }
+
+];
+
+
+/* =================================
+   VARIABLES
+================================= */
+
+let carrito = [];
+
+let categoriaActual = "todos";
+
+
+/* =================================
+   MOSTRAR CATÁLOGO
+================================= */
+
+function mostrarProductos() {
+
+    const catalogo = document.getElementById("catalogo");
+
+    catalogo.innerHTML = "";
+
+    productos.forEach((p, i) => {
+
+        const tarjeta = document.createElement("div");
+
+        tarjeta.className = "product";
+
+        tarjeta.dataset.category = p.categoria;
+
+        tarjeta.dataset.name = p.nombre.toLowerCase();
+
+        const imagen = document.createElement("img");
+
+        imagen.src = p.imagen;
+        imagen.alt = p.nombre;
+        imagen.loading = "lazy";
+
+        imagen.onerror = function() {
+            this.alt = "Imagen no disponible";
+        };
+
+        imagen.onclick = () => verDetalles(i);
+
+        const etiqueta = document.createElement("span");
+
+        etiqueta.className = "category";
+        etiqueta.textContent = p.categoria;
+
+        const titulo = document.createElement("h3");
+
+        titulo.textContent = p.nombre;
+
+        const precio = document.createElement("div");
+
+        precio.className = "price";
+        precio.textContent = "S/ " + p.precio.toFixed(2);
+
+        const acciones = document.createElement("div");
+
+        acciones.className = "product-actions";
+
+        const detalle = document.createElement("button");
+
+        detalle.className = "details-btn";
+        detalle.textContent = "Ver detalles";
+
+        detalle.onclick = () => verDetalles(i);
+
+        const agregar = document.createElement("button");
+
+        agregar.className = "btn";
+        agregar.textContent = "🛒 Agregar al carrito";
+
+        agregar.onclick = () => agregarCarrito(i);
+
+        acciones.append(detalle, agregar);
+
+        tarjeta.append(
+            imagen,
+            etiqueta,
+            titulo,
+            precio,
+            acciones
+        );
+
+        catalogo.appendChild(tarjeta);
+
+    });
+
+    aplicarFiltros();
+
+}
+
+
+/* =================================
+   FILTRAR CATEGORÍAS
+================================= */
+
+function filtrar(categoria, boton) {
+
+    categoriaActual = categoria;
+
+    document.querySelectorAll(".filters button")
+        .forEach(b => b.classList.remove("active"));
+
+    boton.classList.add("active");
+
+    aplicarFiltros();
+
+}
+
+
+/* =================================
+   BUSCADOR
+================================= */
+
+function buscarProductos() {
+
+    aplicarFiltros();
+
+}
+
+
+function aplicarFiltros() {
+
+    const busqueda = document
+        .getElementById("buscador")
+        .value.toLowerCase()
+        .trim();
+
+    document.querySelectorAll(".product").forEach(p => {
+
+        const coincideCategoria =
+            categoriaActual === "todos" ||
+            p.dataset.category === categoriaActual;
+
+        const coincideBusqueda =
+            p.dataset.name.includes(busqueda);
+
+        p.hidden = !(coincideCategoria && coincideBusqueda);
+
+    });
+
+}
+
+
+/* =================================
+   VER DETALLES DEL PRODUCTO
+================================= */
+
+function verDetalles(i) {
+
+    const p = productos[i];
+
+    document.getElementById("detalleProducto").innerHTML = `
+        <div class="detail-layout">
+
+            <img src="${p.imagen}"
+                 alt="${p.nombre}"
+                 onerror="this.alt='Imagen no disponible'">
+
+            <div>
+
+                <span class="category">${p.categoria}</span>
+
+                <h2>${p.nombre}</h2>
+
+                <p>${p.descripcion}</p>
+
+                <div class="detail-price">
+                    S/ ${p.precio.toFixed(2)}
+                </div>
+
+                <button class="btn"
+                        onclick="agregarCarrito(${i}); cerrarModal();">
+                    Agregar al carrito
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+    document.getElementById("modalProducto")
+        .classList.add("show");
+
+}
+
+
+function cerrarModal() {
+
+    document.getElementById("modalProducto")
+        .classList.remove("show");
+
+}
+
+
+function cerrarModalFondo(event) {
+
+    if (event.target.id === "modalProducto") {
+        cerrarModal();
+    }
+
+}
+
+
+/* =================================
+   AGREGAR AL CARRITO
+================================= */
+
+function agregarCarrito(i) {
+
+    const producto = productos[i];
+
+    const existente = carrito.find(
+        p => p.nombre === producto.nombre
+    );
+
+    if (existente) {
+
+        existente.cantidad++;
+
+    } else {
+
+        carrito.push({
+            ...producto,
+            cantidad: 1
+        });
+
+    }
+
+    actualizarCarrito();
+
+}
+
+
+/* =================================
+   ACTUALIZAR CARRITO
+================================= */
+
+function actualizarCarrito() {
+
+    const lista = document.getElementById("listaCarrito");
+
+    lista.innerHTML = "";
+
+    let total = 0;
+
+    let cantidadTotal = 0;
+
+    if (carrito.length === 0) {
+
+        lista.innerHTML = `
+            <div class="empty">
+                <h3>Tu carrito está vacío 🛒</h3>
+                <p>Explora nuestro catálogo y agrega tus productos favoritos.</p>
+            </div>
+        `;
+
+    }
+
+    carrito.forEach((p, i) => {
+
+        const subtotal = p.precio * p.cantidad;
+
+        total += subtotal;
+
+        cantidadTotal += p.cantidad;
+
+        const item = document.createElement("div");
+
+        item.className = "cart-item";
+
+        const informacion = document.createElement("div");
+
+        const titulo = document.createElement("h3");
+
+        titulo.textContent = p.nombre;
+
+        const precio = document.createElement("p");
+
+        precio.textContent =
+            "S/ " + p.precio.toFixed(2) +
+            " x " + p.cantidad;
+
+        informacion.append(titulo, precio);
+
+        const controles = document.createElement("div");
+
+        controles.className = "cart-controls";
+
+        const menos = document.createElement("button");
+
+        menos.textContent = "−";
+
+        menos.onclick = () => cambiarCantidad(i, -1);
+
+        const numero = document.createElement("span");
+
+        numero.textContent = p.cantidad;
+
+        const mas = document.createElement("button");
+
+        mas.textContent = "+";
+
+        mas.onclick = () => cambiarCantidad(i, 1);
+
+        const eliminar = document.createElement("button");
+
+        eliminar.className = "remove";
+
+        eliminar.textContent = "Eliminar";
+
+        eliminar.onclick = () => eliminarProducto(i);
+
+        controles.append(menos, numero, mas, eliminar);
+
+        item.append(informacion, controles);
+
+        lista.appendChild(item);
+
+    });
+
+    document.getElementById("total").textContent =
+        total.toFixed(2);
+
+    document.getElementById("contador").textContent =
+        cantidadTotal;
+
+}
+
+
+/* =================================
+   CAMBIAR CANTIDADES
+================================= */
+
+function cambiarCantidad(i, cambio) {
+
+    carrito[i].cantidad += cambio;
+
+    if (carrito[i].cantidad <= 0) {
+
+        carrito.splice(i, 1);
+
+    }
+
+    actualizarCarrito();
+
+}
+
+
+/* =================================
+   ELIMINAR PRODUCTO
+================================= */
+
+function eliminarProducto(i) {
+
+    carrito.splice(i, 1);
+
+    actualizarCarrito();
+
+}
+
+
+/* =================================
+   IR AL CARRITO
+================================= */
+
+function irCarrito() {
+
+    document.getElementById("carrito")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+
+/* =================================
+   ENVIAR PEDIDO POR WHATSAPP
+================================= */
+
+function comprar() {
+
+    if (carrito.length === 0) {
+
+        alert("Agrega productos antes de realizar tu pedido.");
+
+        return;
+
+    }
+
+    let mensaje =
+        "¡Hola! Quiero realizar un pedido en Note Core.\n\n";
+
+    let total = 0;
+
+    carrito.forEach(p => {
+
+        mensaje +=
+            "• " + p.nombre +
+            " x " + p.cantidad +
+            " = S/ " +
+            (p.precio * p.cantidad).toFixed(2) +
+            "\n";
+
+        total += p.precio * p.cantidad;
+
+    });
+
+    mensaje +=
+        "\nTOTAL: S/ " + total.toFixed(2);
+
+    mensaje +=
+        "\n\nQuisiera confirmar la disponibilidad y los detalles de mi pedido.";
+
+    abrirWhatsApp(mensaje);
+
+}
+
+
+/* =================================
+   VISTA PREVIA DE IMAGEN
+================================= */
+
+document.getElementById("imagenReferencia")
+    .addEventListener("change", function() {
+
+        const archivo = this.files[0];
+
+        const preview = document.getElementById("preview");
+
+        if (!archivo) {
+
+            preview.style.display = "none";
+
+            return;
+
+        }
+
+        if (!archivo.type.startsWith("image/")) {
+
+            alert("Selecciona un archivo de imagen.");
+
+            this.value = "";
+
+            preview.style.display = "none";
+
+            return;
+
+        }
+
+        if (archivo.size > 5 * 1024 * 1024) {
+
+            alert("La imagen no debe superar los 5 MB.");
+
+            this.value = "";
+
+            preview.style.display = "none";
+
+            return;
+
+        }
+
+        preview.src = URL.createObjectURL(archivo);
+
+        preview.style.display = "block";
+
+    });
+
+
+/* =================================
+   PEDIDOS PERSONALIZADOS
+================================= */
+
+document.getElementById("formPersonalizado")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const nombre =
+            document.getElementById("nombre").value.trim();
+
+        const producto =
+            document.getElementById("productoPersonalizado").value.trim();
+
+        const detalle =
+            document.getElementById("detalle").value.trim();
+
+        const imagen =
+            document.getElementById("imagenReferencia").files[0];
+
+        let mensaje =
+            "¡Hola! Quiero solicitar un encargo personalizado en Note Core.\n\n" +
+            "Nombre: " + nombre + "\n" +
+            "Producto: " + producto + "\n" +
+            "Detalles: " + detalle;
+
+        if (imagen) {
+
+            mensaje +=
+                "\n\nTengo una imagen de referencia que adjuntaré en este chat.";
+
+        }
+
+        abrirWhatsApp(mensaje);
+
+        if (imagen) {
+
+            alert(
+                "Cuando se abra WhatsApp, recuerda adjuntar manualmente tu imagen."
+            );
+
+        }
+
+    });
+
+
+/* =================================
+   FUNCIÓN GENERAL DE WHATSAPP
+================================= */
+
+function abrirWhatsApp(mensaje) {
+
+    if (!/^51\d{9}$/.test(WHATSAPP)) {
+
+        alert(
+            "Configura primero el número de WhatsApp del negocio en el código."
+        );
+
+        return;
+
+    }
+
+    const enlace =
+        "https://wa.me/" + WHATSAPP +
+        "?text=" + encodeURIComponent(mensaje);
+
+    window.open(enlace, "_blank");
+
+}
+
+
+/* =================================
+   BOTÓN DE CONTACTO
+================================= */
+
+document.getElementById("contactoWhatsApp")
+    .addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        abrirWhatsApp(
+            "¡Hola! Quisiera obtener información sobre los productos y servicios de Note Core."
+        );
+
+    });
+
+
+/* =================================
+   INICIAR PÁGINA
+================================= */
+
+mostrarProductos();
+
+actualizarCarrito();
+
+</script>
+
+</body>
+</html>
